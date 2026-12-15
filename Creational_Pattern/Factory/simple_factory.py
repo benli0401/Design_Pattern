@@ -24,13 +24,13 @@ class Americano(Coffee):
     def build_coffee(self):
         return "Building a Americano"
 
-def coffee_factory(coffee: str):
-    if coffee == "latte":
+def coffee_factory(coffee: str) -> Coffee:
+    normalized = coffee.strip().lower()
+    if normalized == "latte":
         return Latte()
-    elif coffee == "americano":
+    elif normalized == "americano":
         return Americano()
-    else:
-        return None
+    raise ValueError(f"不支援的咖啡品項：{coffee}")
 
 if __name__ == "__main__":
     print(coffee_factory(coffee="latte").build_coffee())
