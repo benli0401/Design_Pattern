@@ -34,3 +34,18 @@ class AmericanoStore(CoffeeStore):
     def create_coffee(self) -> Coffee:
         return Americano()
 
+STORE_REGISTRY: dict[str, type[CoffeeStore]] = {
+    "latte": LatteStore,
+    "americano": AmericanoStore,
+}
+
+def handle_user_requests(choice: str):
+    store_cls = STORE_REGISTRY.get(choice)
+    if not store_cls:
+        raise ValueError(f"不支援的品項: {choice}")
+
+    store = store_cls().create_coffee()
+    print(store.brew())
+
+if __name__ == "__main__":
+    handle_user_requests(choice="americano")
